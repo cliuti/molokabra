@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MolokaBRA Downwind 2026 — O Maior Downwind do Brasil</title>
+<meta name="description" content="MolokaBRA Downwind 2026 — a 8ª edição do maior downwind do Brasil, no paraíso dos ventos do Ceará. Travessia oceânica entre Fortaleza e Cumbuco, 18 a 27 de setembro." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+:root{
+  --abyss:#04201e;
+  --deep:#063b37;
+  --ocean:#0a625a;
+  --teal:#0f9e8d;
+  --turq:#2ad9c2;
+  --turq-soft:#7fe9da;
+  --foam:#f5f2ea;
+  --sand:#e9e1d0;
+  --sand-deep:#d8cdb6;
+  --ink:#08221f;
+  --ink-soft:#3c554f;
+  --white:#ffffff;
+
+  --maxw:1280px;
+  --pad-x:clamp(20px,5vw,80px);
+  --sect-y:clamp(80px,11vw,160px);
+  --radius:22px;
+  --radius-lg:32px;
+
+  --display:'Anton',sans-serif;
+  --text:'Manrope',system-ui,sans-serif;
+
+  --shadow:0 30px 80px -30px rgba(4,32,30,.45);
+  --shadow-soft:0 18px 50px -24px rgba(4,32,30,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--text);
+  color:var(--ink);
+  background:var(--foam);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad-x)}
+
+/* ---------- Typography ---------- */
+.display{font-family:var(--display);font-weight:400;line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+.eyebrow{
+  font-size:clamp(12px,1.1vw,14px);font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--turq);display:inline-block}
+.eyebrow.center{justify-content:center}
+.lede{font-size:clamp(17px,1.5vw,21px);line-height:1.62;color:var(--ink-soft);font-weight:500}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:15px;letter-spacing:.01em;
+  padding:16px 28px;border-radius:100px;cursor:pointer;border:none;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--teal);color:var(--white);box-shadow:0 14px 30px -12px rgba(15,158,141,.7)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--ocean);box-shadow:0 20px 40px -14px rgba(15,158,141,.85)}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--white);border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.btn-dark{background:var(--abyss);color:var(--foam)}
+.btn-dark:hover{background:var(--deep);transform:translateY(-3px)}
+.btn-wa{background:#1faa56;color:#fff;box-shadow:0 14px 30px -12px rgba(31,170,86,.6)}
+.btn-wa:hover{background:#178f47;transform:translateY(-3px)}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--pad-x);
+  transition:background .35s,backdrop-filter .35s,box-shadow .35s,padding .35s;
+}
+.nav.solid{background:rgba(245,242,234,.86);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(8,34,31,.08);padding:12px var(--pad-x)}
+.nav__logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-size:23px;text-transform:uppercase;letter-spacing:.02em;color:var(--white);transition:color .35s}
+.nav.solid .nav__logo{color:var(--ink)}
+.nav__mark{height:42px;aspect-ratio:740/555;width:auto;flex:0 0 auto;background-color:var(--foam);-webkit-mask:url(molokabra-mask.png) center/contain no-repeat;mask:url(molokabra-mask.png) center/contain no-repeat;transition:height .35s,background-color .35s}
+.nav.solid .nav__mark{height:38px;background-color:var(--deep)}
+.foot__brand .nav__mark{height:62px;background-color:var(--foam)}
+.nav__bra{color:var(--turq)}
+.nav.solid .nav__bra{color:var(--teal)}
+.nav__links{display:flex;align-items:center;gap:30px}
+.nav__links a{font-size:14.5px;font-weight:600;color:rgba(255,255,255,.92);transition:color .25s}
+.nav.solid .nav__links a{color:var(--ink-soft)}
+.nav__links a:hover{color:var(--turq)}
+.nav.solid .nav__links a:hover{color:var(--teal)}
+.nav__right{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.4);border-radius:100px;overflow:hidden;font-size:12.5px;font-weight:700}
+.nav.solid .lang{border-color:rgba(8,34,31,.18)}
+.lang button{background:transparent;border:none;color:rgba(255,255,255,.8);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:.25s}
+.nav.solid .lang button{color:var(--ink-soft)}
+.lang button.active{background:var(--turq);color:var(--abyss)}
+.nav.solid .lang button.active{background:var(--teal);color:#fff}
+.nav__cta{padding:11px 22px;font-size:14px}
+.nav__burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+.nav__burger span{width:24px;height:2px;background:var(--white);transition:.3s}
+.nav.solid .nav__burger span{background:var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--abyss)}
+.hero__media{position:absolute;inset:0;z-index:0}
+.hero__media image-slot{width:100%;height:100%}
+.hero__media::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,32,30,.55) 0%,rgba(4,32,30,.08) 26%,rgba(4,32,30,.12) 50%,rgba(4,32,30,.82) 100%),
+    linear-gradient(90deg,rgba(4,32,30,.6) 0%,rgba(4,32,30,0) 55%);
+}
+.hero__inner{position:relative;z-index:3;width:100%;padding-bottom:clamp(40px,6vw,76px);padding-top:140px}
+.hero__eyebrow{color:var(--turq-soft)}
+.hero__eyebrow::before{background:var(--turq)}
+.hero h1{
+  color:var(--white);font-size:clamp(38px,5vw,82px);line-height:1.08;margin:20px 0 0;
+  text-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+.hero h1 .l{display:block}
+.hero__inner .wrap{max-width:1180px}
+.hero h1 .accent{color:var(--turq)}
+.hero__sub{color:rgba(245,242,234,.92);max-width:620px;font-size:clamp(16px,1.6vw,21px);line-height:1.6;font-weight:500;margin-top:34px}
+.hero__date{
+  display:inline-flex;align-items:center;gap:14px;margin-top:30px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px);border-radius:100px;padding:11px 22px;color:#fff;font-weight:700;
+}
+.hero__date .dot{width:8px;height:8px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 4px rgba(42,217,194,.3)}
+.hero__date small{font-weight:600;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+.hero__stats{
+  position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.16);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.hero__stats .stat{padding:26px var(--pad-x);border-right:1px solid rgba(255,255,255,.12)}
+.hero__stats .stat:last-child{border-right:none}
+.stat__num{font-family:var(--display);font-size:clamp(34px,4vw,56px);color:var(--white);line-height:1}
+.stat__num .u{color:var(--turq)}
+.stat__lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,242,234,.66);margin-top:8px;font-weight:600}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+@media(max-width:920px){
+  .nav__links{display:none}
+  .nav__cta{display:none}
+  .nav__burger{display:flex}
+  .hero__stats{grid-template-columns:repeat(2,1fr)}
+  .hero__stats .stat:nth-child(2){border-right:none}
+  .hero__stats .stat:nth-child(1),.hero__stats .stat:nth-child(2){border-bottom:1px solid rgba(255,255,255,.12)}
+}
+@media(max-width:560px){
+  .hero__cta .btn{flex:1 1 100%}
+}
+
+/* ---------- Shared section bits ---------- */
+.sect-head{max-width:760px;margin:0 auto clamp(48px,6vw,80px);text-align:center}
+.sect-head h2{font-size:clamp(34px,5.2vw,68px);margin:18px 0 22px;color:var(--ink)}
+.sect-head .lede{margin:0 auto}
+.pill{display:inline-block;background:var(--white);border:1px solid var(--sand-deep);color:var(--ink-soft);font-size:13px;font-weight:600;padding:8px 15px;border-radius:100px}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal);font-size:15px;margin-top:8px}
+.link-arrow svg{width:18px;height:18px;transition:transform .3s}
+.link-arrow:hover svg{transform:translateX(5px)}
+
+/* ---------- Sobre ---------- */
+.sobre{padding:var(--sect-y) 0}
+.sobre__grid{display:grid;grid-template-columns:0.85fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.sobre__media{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.sobre__media image-slot{width:100%;height:100%}
+.sobre__badge{position:absolute;left:22px;bottom:22px;background:rgba(4,32,30,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:18px;padding:16px 22px;text-align:left}
+.sobre__badge .display{font-size:40px;line-height:1;color:var(--turq)}
+.sobre__badge small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,242,234,.8);margin-top:6px;font-weight:600}
+.sobre__text h2{font-size:clamp(34px,4.6vw,62px);margin:18px 0 24px;color:var(--ink);max-width:13ch}
+.sobre__pills{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+
+/* ---------- Números ---------- */
+.numbers{background:var(--abyss);color:var(--foam);padding:clamp(60px,8vw,110px) 0}
+.numbers__grid{display:grid;grid-template-columns:0.9fr 1.4fr;gap:clamp(36px,5vw,72px);align-items:center}
+.numbers__head .eyebrow{color:var(--turq)}
+.numbers__head h2{font-size:clamp(30px,3.6vw,50px);margin-top:16px;color:var(--white);max-width:14ch}
+.numbers__items{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);overflow:hidden}
+.numitem{background:var(--abyss);padding:34px 30px}
+.numitem__n{font-size:clamp(40px,5vw,68px);color:var(--turq);line-height:1;display:flex;align-items:baseline;flex-wrap:wrap}
+.num-sep{margin:0 .12em;color:rgba(245,242,234,.4)}
+.numitem__l{margin-top:12px;color:rgba(245,242,234,.74);font-weight:600;font-size:14.5px}
+
+/* ---------- O Ceará ---------- */
+.ceara{position:relative;color:#fff;padding:var(--sect-y) 0;overflow:hidden;background:var(--deep)}
+.ceara__bg{position:absolute;inset:0;z-index:0}
+.ceara__bg image-slot{width:100%;height:100%}
+.ceara__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,32,30,.82),rgba(4,32,30,.6) 40%,rgba(4,32,30,.88))}
+.ceara__inner{position:relative;z-index:2}
+.ceara__lead{max-width:640px;margin-bottom:clamp(40px,5vw,64px)}
+.ceara__lead h2{font-size:clamp(38px,6vw,80px);margin:18px 0 22px}
+.ceara__lead p{font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:rgba(245,242,234,.86)}
+.ceara__cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:var(--radius);padding:28px 24px}
+.gcard__ico{width:46px;height:46px;border-radius:12px;background:rgba(42,217,194,.16);color:var(--turq);display:grid;place-items:center;margin-bottom:18px}
+.gcard__ico svg{width:24px;height:24px}
+.gcard h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.gcard p{font-size:14.5px;line-height:1.55;color:rgba(245,242,234,.78)}
+
+/* ---------- Modalidades ---------- */
+.mod{padding:var(--sect-y) 0;background:var(--foam)}
+.mod__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.modcard{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;border:1px solid var(--sand)}
+.modcard__media{aspect-ratio:16/10;overflow:hidden}
+.modcard__media image-slot{width:100%;height:100%}
+.modcard__body{padding:clamp(28px,3vw,42px)}
+.modcard__tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);background:rgba(15,158,141,.1);padding:6px 13px;border-radius:100px}
+.modcard h3{font-size:clamp(28px,3vw,42px);margin:16px 0 12px;color:var(--ink)}
+.modcard__body>p{color:var(--ink-soft);font-size:16px;line-height:1.55;margin-bottom:22px}
+.modcard__list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-bottom:28px}
+.modcard__list li{position:relative;padding-left:24px;font-weight:600;color:var(--ink);font-size:15px}
+.modcard__list li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 3px rgba(42,217,194,.22)}
+.modcard--velejo .modcard__list li::before{background:var(--teal);box-shadow:0 0 0 3px rgba(15,158,141,.2)}
+
+/* ---------- Percurso ---------- */
+.percurso{padding:var(--sect-y) 0;background:var(--sand)}
+.percurso__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.percurso__text h2{font-size:clamp(34px,4.4vw,60px);margin:18px 0 22px;color:var(--ink)}
+.dist{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.dist__row{display:flex;align-items:center;gap:22px;background:var(--white);border:1px solid var(--sand-deep);border-radius:18px;padding:18px 24px}
+.dist__km{font-size:46px;color:var(--teal);line-height:1;min-width:120px;display:flex;align-items:baseline}
+.dist__km small{font-size:18px;margin-left:3px;color:var(--ink-soft)}
+.dist__row strong{display:block;font-size:18px;color:var(--ink);margin-bottom:3px}
+.dist__row span{font-size:14.5px;color:var(--ink-soft)}
+.percurso__map{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.percurso__map image-slot{width:100%;height:100%}
+.mappin{position:absolute;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:8px 14px;border-radius:100px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-soft)}
+.mappin span{width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.mappin--a{top:14%;left:8%}
+.mappin--b{bottom:14%;right:8%}
+.mappin--b span{background:var(--turq)}
+
+/* ---------- Prova social ---------- */
+.prova{padding:var(--sect-y) 0;background:var(--foam)}
+.prova .sect-head h2{font-size:clamp(30px,4.4vw,56px);max-width:18ch}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:clamp(48px,6vw,72px)}
+.quote{background:var(--white);border:1px solid var(--sand);border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{font-size:17px;line-height:1.6;color:var(--ink);font-weight:500;margin-bottom:26px}
+.quote figcaption{display:flex;align-items:center;gap:13px}
+.quote__av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--turq));flex:0 0 auto}
+.quote figcaption strong{display:block;font-size:14.5px;color:var(--ink)}
+.quote figcaption small{font-size:13px;color:var(--ink-soft)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--sand-deep);border:1px solid var(--sand-deep);border-radius:var(--radius);overflow:hidden}
+.metric{background:var(--foam);padding:34px 28px;text-align:center}
+.metric__n{font-size:clamp(30px,3.4vw,46px);color:var(--teal);line-height:1}
+.metric__u{color:var(--turq)}
+.metric__l{display:block;margin-top:12px;font-size:14px;color:var(--ink-soft);font-weight:600}
+
+/* ---------- Diferenciais ---------- */
+.dif{padding:var(--sect-y) 0;background:var(--abyss);color:var(--foam)}
+.dif .sect-head h2{color:var(--white)}
+.dif .eyebrow{color:var(--turq)}
+.dif__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.difcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:38px 32px}
+.difcard__ico{width:54px;height:54px;border-radius:14px;background:rgba(42,217,194,.14);color:var(--turq);display:grid;place-items:center;margin-bottom:22px}
+.difcard__ico svg{width:28px;height:28px}
+.difcard h3{font-size:21px;font-weight:800;margin-bottom:12px;color:var(--white)}
+.difcard p{font-size:15px;line-height:1.6;color:rgba(245,242,234,.76)}
+
+/* ---------- Galeria ---------- */
+.galeria{padding:var(--sect-y) 0 0;background:var(--foam)}
+.galeria__grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:14px;padding:0 var(--pad-x)}
+.galeria__grid image-slot{width:100%;height:100%;border-radius:16px;overflow:hidden}
+.galeria__grid image-slot:nth-child(1){grid-column:span 3;grid-row:span 2}
+.galeria__grid image-slot:nth-child(2){grid-column:span 3}
+.galeria__grid image-slot:nth-child(3){grid-column:span 2}
+.galeria__grid image-slot:nth-child(4){grid-column:span 1}
+.galeria__grid image-slot:nth-child(5){grid-column:span 3}
+
+/* ---------- FAQ ---------- */
+.faq{padding:var(--sect-y) 0;background:var(--foam)}
+.faq__grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:clamp(40px,6vw,80px);align-items:start}
+.faq__aside{position:sticky;top:110px}
+.faq__aside h2{font-size:clamp(30px,3.8vw,52px);margin:16px 0 20px;color:var(--ink)}
+.faq__aside .lede{margin-bottom:26px}
+.faq__list{display:flex;flex-direction:column;gap:14px}
+.faq__item{background:var(--white);border:1px solid var(--sand);border-radius:18px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.faq__item[open]{box-shadow:var(--shadow-soft);border-color:var(--sand-deep)}
+.faq__item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;font-size:17px;font-weight:700;color:var(--ink)}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary i{position:relative;width:18px;height:18px;flex:0 0 auto}
+.faq__item summary i::before,.faq__item summary i::after{content:"";position:absolute;background:var(--teal);border-radius:2px;transition:transform .3s}
+.faq__item summary i::before{top:8px;left:0;width:18px;height:2px}
+.faq__item summary i::after{top:0;left:8px;width:2px;height:18px}
+.faq__item[open] summary i::after{transform:scaleY(0)}
+.faq__a{padding:0 28px 26px;max-width:62ch}
+.faq__a p{color:var(--ink-soft);font-size:15.5px;line-height:1.62}
+
+/* ---------- CTA final ---------- */
+.cta{position:relative;color:#fff;padding:clamp(90px,12vw,170px) 0;overflow:hidden;text-align:center;background:var(--deep)}
+.cta__bg{position:absolute;inset:0;z-index:0}
+.cta__bg image-slot{width:100%;height:100%}
+.cta__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,32,30,.78),rgba(4,32,30,.62) 50%,rgba(4,32,30,.85))}
+.cta__inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.cta__inner h2{font-size:clamp(42px,7vw,96px);margin:18px 0 22px}
+.cta__inner>p{font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:rgba(245,242,234,.9);max-width:620px;margin:0 auto}
+.cta__btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--abyss);color:var(--foam);padding:clamp(60px,7vw,96px) 0 36px}
+.foot__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+.foot__brand p{color:rgba(245,242,234,.66);font-size:15px;line-height:1.6;margin:20px 0 22px;max-width:34ch}
+.foot__social{display:flex;gap:12px}
+.foot__social a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:var(--foam);transition:.25s}
+.foot__social a svg{width:20px;height:20px}
+.foot__social a:hover{background:var(--turq);color:var(--abyss);border-color:var(--turq);transform:translateY(-3px)}
+.foot__col h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--turq);margin-bottom:18px;font-weight:700}
+.foot__col a{display:block;color:rgba(245,242,234,.78);font-size:15px;margin-bottom:13px;transition:color .2s}
+.foot__col a:hover{color:var(--turq)}
+.foot__loc{display:block;color:rgba(245,242,234,.5);font-size:13.5px;margin-top:6px}
+.foot__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(48px,6vw,72px);padding-top:26px;border-top:1px solid rgba(255,255,255,.12);color:rgba(245,242,234,.5);font-size:13.5px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .ceara__cards{grid-template-columns:repeat(2,1fr)}
+  .dif__grid{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  .foot__brand{grid-column:1/-1}
+}
+@media(max-width:880px){
+  .sobre__grid,.numbers__grid,.percurso__grid,.faq__grid{grid-template-columns:1fr}
+  .numbers__items{grid-template-columns:repeat(2,1fr)}
+  .mod__grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .faq__aside{position:static}
+  .galeria__grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .galeria__grid image-slot:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .galeria__grid image-slot:nth-child(1){grid-column:span 2;grid-row:span 2}
+}
+@media(max-width:560px){
+  .metrics{grid-template-columns:1fr}
+  .modcard__list{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr}
+  .dist__km{min-width:88px;font-size:38px}
+  .quotes,.cta__btns{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Mobile menu ---------- */
+.mobnav{position:fixed;inset:0;z-index:99;background:rgba(4,32,30,.97);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobnav.open{opacity:1;pointer-events:auto}
+.mobnav a{color:var(--foam);font-family:var(--display);text-transform:uppercase;font-size:30px;padding:10px}
+.mobnav a:hover{color:var(--turq)}
+.mobnav .btn{font-family:var(--text);margin-top:18px}
+.mobnav__close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--foam);font-size:34px;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="MolokaBRA Downwind">
+    <span class="nav__mark"></span>
+  </a>
+  <div class="nav__links">
+    <a href="#evento" data-pt="O Evento" data-en="The Event">O Evento</a>
+    <a href="#ceara" data-pt="O Ceará" data-en="Ceará">O Ceará</a>
+    <a href="#modalidades" data-pt="Modalidades" data-en="Disciplines">Modalidades</a>
+    <a href="#percurso" data-pt="Percurso" data-en="The Course">Percurso</a>
+    <a href="#prova" data-pt="Provas Sociais" data-en="Highlights">Provas Sociais</a>
+    <a href="#faq" data-pt="FAQ" data-en="FAQ">FAQ</a>
+  </div>
+  <div class="nav__right">
+    <div class="lang" id="lang">
+      <button data-set="pt" class="active">PT</button>
+      <button data-set="en">EN</button>
+    </div>
+    <a href="#inscricao" class="btn btn-primary nav__cta" data-pt="Inscreva-se" data-en="Register">Inscreva-se</a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__media">
+    <image-slot id="hero-bg" shape="rect" placeholder="Foto full-bleed — atleta em travessia downwind, mar verde do Ceará (paisagem)"></image-slot>
+  </div>
+  <div class="hero__inner">
+    <div class="wrap">
+      <span class="eyebrow hero__eyebrow" data-pt="8ª Edição · Ceará, Brasil · Setembro 2026" data-en="8th Edition · Ceará, Brazil · September 2026">8ª Edição · Ceará, Brasil · Setembro 2026</span>
+      <h1 class="display">
+        <span class="l" data-pt="O maior downwind" data-en="Brazil's biggest">O maior downwind</span>
+        <span class="l" data-pt="do &lt;span class=&quot;accent&quot;&gt;Brasil&lt;/span&gt;" data-en="&lt;span class=&quot;accent&quot;&gt;downwind&lt;/span&gt;">do <span class="accent">Brasil</span></span>
+      </h1>
+      <p class="hero__sub" data-pt="Remo e velejo movidos pelos ventos alísios do Ceará — o paraíso dos ventos. Uma travessia oceânica épica entre Fortaleza e o Cumbuco, onde o sol se casa com o mar e o vento com as ondas." data-en="Paddle and sail powered by the trade winds of Ceará — the paradise of winds. An epic ocean crossing from Fortaleza to Cumbuco, where sun meets sea and wind meets the swell.">Remo e velejo movidos pelos ventos alísios do Ceará — o paraíso dos ventos. Uma travessia oceânica épica entre Fortaleza e o Cumbuco, onde o sol se casa com o mar e o vento com as ondas.</p>
+      <div class="hero__date">
+        <span class="dot"></span>
+        <div>
+          <small data-pt="Competições" data-en="Races">Competições</small><br>
+          <span data-pt="18 – 27 de Setembro, 2026" data-en="September 18 – 27, 2026">18 – 27 de Setembro, 2026</span>
+        </div>
+      </div>
+      <div class="hero__cta">
+        <a href="#inscricao" class="btn btn-primary" data-pt="Garanta sua vaga" data-en="Secure your spot">Garanta sua vaga</a>
+        <a href="#evento" class="btn btn-ghost" data-pt="Conheça o evento" data-en="Discover the event">Conheça o evento</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__stats">
+    <div class="stat"><div class="stat__num">400<span class="u">+</span></div><div class="stat__lbl" data-pt="Atletas" data-en="Athletes">Atletas</div></div>
+    <div class="stat"><div class="stat__num">12</div><div class="stat__lbl" data-pt="Países" data-en="Countries">Países</div></div>
+    <div class="stat"><div class="stat__num">25<span class="u">+</span></div><div class="stat__lbl" data-pt="Nós de vento" data-en="Knots of wind">Nós de vento</div></div>
+    <div class="stat"><div class="stat__num">52<span class="u">km</span></div><div class="stat__lbl" data-pt="Maior travessia" data-en="Longest crossing">Maior travessia</div></div>
+  </div>
+</header>
+
+<!-- ============ SOBRE / EVENTO ============ -->
+<section class="sobre" id="evento">
+  <div class="wrap sobre__grid">
+    <div class="sobre__media reveal">
+      <image-slot id="sobre-img" shape="rect" placeholder="Foto vertical — largada na beira-mar de Fortaleza, dezenas de pranchas"></image-slot>
+      <div class="sobre__badge">
+        <span class="display">2019</span>
+        <small data-pt="Desde a 1ª edição" data-en="Since edition one">Desde a 1ª edição</small>
+      </div>
+    </div>
+    <div class="sobre__text">
+      <span class="eyebrow reveal" data-pt="O Evento" data-en="The Event">O Evento</span>
+      <h2 class="display reveal" data-pt="Inspirado no Havaí, forjado no Ceará" data-en="Born in Hawaii's spirit, forged in Ceará">Inspirado no Havaí, forjado no Ceará</h2>
+      <p class="lede reveal d1" data-pt="A ilha de Molokai, no Havaí, sedia o maior downwind do mundo — o Molokai2Oahu. O MolokaBRA nasceu da junção de Molokai e Brasil: uma travessia oceânica de alta performance que celebra o amor pelo mar, a superação e a conexão com a natureza." data-en="The island of Molokai, in Hawaii, hosts the world's greatest downwind — the Molokai2Oahu. MolokaBRA was born from joining Molokai and Brazil: a high-performance ocean crossing that celebrates the love for the sea, resilience and a deep connection with nature.">A ilha de Molokai, no Havaí, sedia o maior downwind do mundo — o Molokai2Oahu. O MolokaBRA nasceu da junção de Molokai e Brasil: uma travessia oceânica de alta performance que celebra o amor pelo mar, a superação e a conexão com a natureza.</p>
+      <div class="sobre__pills reveal d2">
+        <span class="pill" data-pt="Feito por cearenses" data-en="Made by locals">Feito por cearenses</span>
+        <span class="pill" data-pt="Esporte · Cultura · Turismo" data-en="Sport · Culture · Tourism">Esporte · Cultura · Turismo</span>
+        <span class="pill" data-pt="I Campeonato Cearense de Downwind" data-en="1st Ceará Downwind Championship">I Campeonato Cearense de Downwind</span>
+      </div>
+      <a href="#ceara" class="link-arrow reveal d3" data-pt="Por que o Ceará é o paraíso dos ventos" data-en="Why Ceará is the paradise of winds">Por que o Ceará é o paraíso dos ventos <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS BAND ============ -->
+<section class="numbers">
+  <div class="wrap numbers__grid">
+    <div class="numbers__head reveal">
+      <span class="eyebrow" data-pt="Em Números" data-en="By the Numbers">Em Números</span>
+      <h2 class="display" data-pt="Um movimento que cresce a cada edição" data-en="A movement growing every edition">Um movimento que cresce a cada edição</h2>
+    </div>
+    <div class="numbers__items">
+      <div class="numitem reveal"><div class="numitem__n display">8ª</div><div class="numitem__l" data-pt="Edição em 2026" data-en="Edition in 2026">Edição em 2026</div></div>
+      <div class="numitem reveal d1"><div class="numitem__n display">18</div><div class="numitem__l" data-pt="Estados brasileiros" data-en="Brazilian states">Estados brasileiros</div></div>
+      <div class="numitem reveal d2"><div class="numitem__n display">12 km<span class="num-sep">–</span>52 km</div><div class="numitem__l" data-pt="Percursos de prova" data-en="Race courses">Percursos de prova</div></div>
+      <div class="numitem reveal d3"><div class="numitem__n display">#1</div><div class="numitem__l" data-pt="Downwind da América Latina" data-en="Downwind in Latin America">Downwind da América Latina</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O CEARÁ ============ -->
+<section class="ceara" id="ceara">
+  <div class="ceara__bg">
+    <image-slot id="ceara-img" shape="rect" placeholder="Foto full-bleed — mar verde turquesa do Ceará visto de cima (drone), ondulação de vento"></image-slot>
+  </div>
+  <div class="wrap ceara__inner">
+    <div class="ceara__lead reveal">
+      <span class="eyebrow" style="color:var(--turq-soft)" data-pt="O Ceará" data-en="Ceará">O Ceará</span>
+      <h2 class="display" data-pt="O paraíso dos ventos" data-en="The paradise of winds">O paraíso dos ventos</h2>
+      <p data-pt="Ventos alísios fortes, constantes e alinhados ao continente criam as melhores condições de downwind do Brasil — e uma das melhores do mundo. Quase 600 km de litoral, clima tropical e temperaturas amenas o ano inteiro." data-en="Strong, steady trade winds aligned with the coastline create the best downwind conditions in Brazil — and among the best in the world. Nearly 600 km of coastline, tropical climate and mild, constant temperatures all year round.">Ventos alísios fortes, constantes e alinhados ao continente criam as melhores condições de downwind do Brasil — e uma das melhores do mundo. Quase 600 km de litoral, clima tropical e temperaturas amenas o ano inteiro.</p>
+    </div>
+    <div class="ceara__cards">
+      <div class="gcard reveal">
+        <div class="gcard__ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-pt="Vento de 25+ nós" data-en="25+ knot winds">Vento de 25+ nós</h3>
+        <p data-pt="Alísios constantes que geram bumps perfeitos para o downwind." data-en="Constant trade winds that build perfect bumps for downwind.">Alísios constantes que geram bumps perfeitos para o downwind.</p>
+      </div>
+      <div class="gcard reveal d1">
+        <div class="gcard__ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C9 7 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-3-7-6-11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 data-pt="Mar verde quente" data-en="Warm green sea">Mar verde quente</h3>
+        <p data-pt="Águas mornas o ano todo — sem neoprene, só sol e adrenalina." data-en="Warm waters all year — no wetsuit, just sun and adrenaline.">Águas mornas o ano todo — sem neoprene, só sol e adrenalina.</p>
+      </div>
+      <div class="gcard reveal d2">
+        <div class="gcard__ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3 data-pt="Fortaleza → Cumbuco" data-en="Fortaleza → Cumbuco">Fortaleza → Cumbuco</h3>
+        <p data-pt="A travessia cruza Mucuripe, Meireles, Iracema e a Barra do Ceará." data-en="The crossing passes Mucuripe, Meireles, Iracema and Barra do Ceará.">A travessia cruza Mucuripe, Meireles, Iracema e a Barra do Ceará.</p>
+      </div>
+      <div class="gcard reveal d3">
+        <div class="gcard__ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V9l7-5 7 5v10M9 19v-5h6v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 data-pt="Recorde Guinness" data-en="Guinness record">Recorde Guinness</h3>
+        <p data-pt="O litoral cearense detém o recorde mundial de velejadores juntos." data-en="The Ceará coast holds the world record for most sailors together.">O litoral cearense detém o recorde mundial de velejadores juntos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODALIDADES ============ -->
+<section class="mod" id="modalidades">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow center" data-pt="Modalidades" data-en="Disciplines">Modalidades</span>
+      <h2 class="display" data-pt="Dois mundos, um só vento" data-en="Two worlds, one wind">Dois mundos, um só vento</h2>
+      <p class="lede" data-pt="Três dias de provas de remo e três dias de provas de velejo, em condições clássicas de downwind que desafiam atletas experientes e de alta performance." data-en="Three days of paddle races and three days of sailing races, in classic downwind conditions that challenge experienced, high-performance athletes.">Três dias de provas de remo e três dias de provas de velejo, em condições clássicas de downwind que desafiam atletas experientes e de alta performance.</p>
+    </div>
+    <div class="mod__grid">
+      <article class="modcard modcard--remo reveal">
+        <div class="modcard__media"><image-slot id="mod-remo" shape="rect" placeholder="Foto — remador de canoa havaiana / SUP em downwind"></image-slot></div>
+        <div class="modcard__body">
+          <span class="modcard__tag" data-pt="Remo" data-en="Paddle">Remo</span>
+          <h3 class="display" data-pt="Remada oceânica" data-en="Ocean paddling">Remada oceânica</h3>
+          <p data-pt="A força do atleta contra o oceano aberto, lendo cada bump do mar." data-en="The athlete's strength against the open ocean, reading every bump of the sea.">A força do atleta contra o oceano aberto, lendo cada bump do mar.</p>
+          <ul class="modcard__list">
+            <li>Stand Up Paddle</li>
+            <li data-pt="VA'A · Canoa Havaiana" data-en="VA'A · Outrigger Canoe">VA'A · Canoa Havaiana</li>
+            <li>Surfski</li>
+            <li>Paddleboard · SUP Foil</li>
+          </ul>
+          <a href="#inscricao" class="btn btn-dark" data-pt="Inscrever no remo" data-en="Enter the paddle races">Inscrever no remo</a>
+        </div>
+      </article>
+      <article class="modcard modcard--velejo reveal d1">
+        <div class="modcard__media"><image-slot id="mod-velejo" shape="rect" placeholder="Foto — kitesurf / wing foil cortando o vento"></image-slot></div>
+        <div class="modcard__body">
+          <span class="modcard__tag" data-pt="Velejo" data-en="Sailing">Velejo</span>
+          <h3 class="display" data-pt="Voo sobre a água" data-en="Flight over water">Voo sobre a água</h3>
+          <p data-pt="Velocidade pura impulsionada pelo vento, deslizando entre as ondas." data-en="Pure speed powered by wind, gliding between the waves.">Velocidade pura impulsionada pelo vento, deslizando entre as ondas.</p>
+          <ul class="modcard__list">
+            <li>Kitesurf</li>
+            <li>Kite Foil · Hydrofoil</li>
+            <li>Wing Foil</li>
+            <li>Windsurf</li>
+          </ul>
+          <a href="#inscricao" class="btn btn-dark" data-pt="Inscrever no velejo" data-en="Enter the sailing races">Inscrever no velejo</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERCURSO ============ -->
+<section class="percurso" id="percurso">
+  <div class="wrap percurso__grid">
+    <div class="percurso__text">
+      <span class="eyebrow reveal" data-pt="O Percurso" data-en="The Course">O Percurso</span>
+      <h2 class="display reveal" data-pt="Da estreia ao desafio épico" data-en="From debut to epic challenge">Da estreia ao desafio épico</h2>
+      <p class="lede reveal d1" data-pt="Percursos que variam de 12 km a 52 km, em travessia oceânica entre Fortaleza e a Praia do Cumbuco, em Caucaia. Há uma raia para cada nível — do estreante ao atleta de elite." data-en="Courses ranging from 12 km to 52 km, in an ocean crossing from Fortaleza to Cumbuco Beach, in Caucaia. There's a lane for every level — from first-timer to elite athlete.">Percursos que variam de 12 km a 52 km, em travessia oceânica entre Fortaleza e a Praia do Cumbuco, em Caucaia. Há uma raia para cada nível — do estreante ao atleta de elite.</p>
+      <div class="dist">
+        <div class="dist__row reveal d1"><span class="dist__km display">12<small>km</small></span><div><strong data-pt="Estreante" data-en="Beginner">Estreante</strong><span data-pt="Primeira travessia, águas mais próximas da costa" data-en="First crossing, closer to the coast">Primeira travessia, águas mais próximas da costa</span></div></div>
+        <div class="dist__row reveal d2"><span class="dist__km display">30<small>km</small></span><div><strong data-pt="Open" data-en="Open">Open</strong><span data-pt="A distância clássica do downwind cearense" data-en="The classic Ceará downwind distance">A distância clássica do downwind cearense</span></div></div>
+        <div class="dist__row reveal d3"><span class="dist__km display">52<small>km</small></span><div><strong data-pt="Elite" data-en="Elite">Elite</strong><span data-pt="A travessia completa, só para alta performance" data-en="The full crossing, high performance only">A travessia completa, só para alta performance</span></div></div>
+      </div>
+    </div>
+    <div class="percurso__map reveal d2">
+      <image-slot id="percurso-img" shape="rect" placeholder="Foto / mapa — vista aérea do litoral Fortaleza → Cumbuco"></image-slot>
+      <div class="mappin mappin--a"><span></span><b data-pt="Largada · Fortaleza" data-en="Start · Fortaleza">Largada · Fortaleza</b></div>
+      <div class="mappin mappin--b"><span></span><b data-pt="Chegada · Cumbuco" data-en="Finish · Cumbuco">Chegada · Cumbuco</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVA SOCIAL ============ -->
+<section class="prova" id="prova">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow center" data-pt="Quem já remou aqui" data-en="Those who've raced here">Quem já remou aqui</span>
+      <h2 class="display" data-pt="“Nunca fiz um downwind tão perfeito”" data-en="&ldquo;The most perfect downwind I've ever done&rdquo;">“Nunca fiz um downwind tão perfeito”</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote data-pt="O que me encantou no Ceará foi o casamento do sol com o mar e do vento com as ondas. Não conheço nada igual, nada que combine tanto." data-en="What enchanted me in Ceará was the marriage of sun with sea and wind with waves. I know nothing like it, nothing that combines so much.">O que me encantou no Ceará foi o casamento do sol com o mar e do vento com as ondas. Não conheço nada igual, nada que combine tanto.</blockquote>
+        <figcaption><span class="quote__av"></span><div><strong data-pt="Atleta internacional" data-en="International athlete">Atleta internacional</strong><small data-pt="Edição anterior" data-en="Past edition">Edição anterior</small></div></figcaption>
+      </figure>
+      <figure class="quote reveal d1">
+        <blockquote data-pt="A raia do Ceará é disparadamente a melhor condição de downwind do Brasil. Encontramos condições clássicas e épicas para alta performance e muita diversão." data-en="The Ceará lane is by far the best downwind condition in Brazil. We find classic, epic conditions for high performance and great fun.">A raia do Ceará é disparadamente a melhor condição de downwind do Brasil. Encontramos condições clássicas e épicas para alta performance e muita diversão.</blockquote>
+        <figcaption><span class="quote__av"></span><div><strong data-pt="Atleta de elite" data-en="Elite athlete">Atleta de elite</strong><small data-pt="Edição anterior" data-en="Past edition">Edição anterior</small></div></figcaption>
+      </figure>
+      <figure class="quote reveal d2">
+        <blockquote data-pt="Tive o privilégio de já ter participado da Molokai2Oahu e do MolokaBRA — e prefiro os ventos do Ceará. Indico a todos sem a mínima dúvida." data-en="I've had the privilege of racing both the Molokai2Oahu and MolokaBRA — and I prefer the winds of Ceará. I recommend it to everyone without a doubt.">Tive o privilégio de já ter participado da Molokai2Oahu e do MolokaBRA — e prefiro os ventos do Ceará. Indico a todos sem a mínima dúvida.</blockquote>
+        <figcaption><span class="quote__av"></span><div><strong data-pt="Finisher Molokai2Oahu" data-en="Molokai2Oahu finisher">Finisher Molokai2Oahu</strong><small data-pt="Edição anterior" data-en="Past edition">Edição anterior</small></div></figcaption>
+      </figure>
+    </div>
+    <div class="metrics">
+      <div class="metric reveal"><span class="metric__n display">R$ 2,7 mi</span><span class="metric__l" data-pt="Movimentados na economia local" data-en="Generated in the local economy">Movimentados na economia local</span></div>
+      <div class="metric reveal d1"><span class="metric__n display">5 mil<span class="metric__u">+</span></span><span class="metric__l" data-pt="Pessoas impactadas por edição" data-en="People impacted per edition">Pessoas impactadas por edição</span></div>
+      <div class="metric reveal d2"><span class="metric__n display">100</span><span class="metric__l" data-pt="Empregos diretos gerados" data-en="Direct jobs created">Empregos diretos gerados</span></div>
+      <div class="metric reveal d3"><span class="metric__n display">10</span><span class="metric__l" data-pt="Dias de esporte e cultura" data-en="Days of sport and culture">Dias de esporte e cultura</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="dif">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow center" data-pt="Diferenciais" data-en="Why MolokaBRA">Diferenciais</span>
+      <h2 class="display" data-pt="Por que atravessar com o MolokaBRA" data-en="Why cross with MolokaBRA">Por que atravessar com o MolokaBRA</h2>
+    </div>
+    <div class="dif__grid">
+      <div class="difcard reveal">
+        <div class="difcard__ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6l7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 data-pt="Segurança de ponta a ponta" data-en="End-to-end safety">Segurança de ponta a ponta</h3>
+        <p data-pt="Sistema de Gestão da Segurança com avaliação médica, rastreamento dos atletas, barcos, motos aquáticas e ambulâncias em toda a prova." data-en="A Safety Management System with medical screening, athlete tracking, support boats, jet-skis and ambulances throughout every race.">Sistema de Gestão da Segurança com avaliação médica, rastreamento dos atletas, barcos, motos aquáticas e ambulâncias em toda a prova.</p>
+      </div>
+      <div class="difcard reveal d1">
+        <div class="difcard__ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4.4" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.5 7 21l5-2.6L17 21l-1.5-8.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3 data-pt="Chancela oficial" data-en="Official recognition">Chancela oficial</h3>
+        <p data-pt="Reconhecido como I Campeonato Cearense de Downwind, com chancela da ASUPCE e da Federação de VA'A do Ceará." data-en="Recognized as the 1st Ceará Downwind Championship, sanctioned by ASUPCE and the Ceará VA'A Federation.">Reconhecido como I Campeonato Cearense de Downwind, com chancela da ASUPCE e da Federação de VA'A do Ceará.</p>
+      </div>
+      <div class="difcard reveal d2">
+        <div class="difcard__ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3 data-pt="Destino de classe mundial" data-en="World-class destination">Destino de classe mundial</h3>
+        <p data-pt="Hospitalidade cearense, ótima estrutura de hospedagem e acesso fácil para atletas do mundo inteiro. Esporte, turismo e cultura no mesmo lugar." data-en="Ceará hospitality, great accommodation and easy access for athletes from all over the world. Sport, tourism and culture in one place.">Hospitalidade cearense, ótima estrutura de hospedagem e acesso fácil para atletas do mundo inteiro. Esporte, turismo e cultura no mesmo lugar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="galeria">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow center" data-pt="Galeria" data-en="Gallery">Galeria</span>
+      <h2 class="display" data-pt="O espetáculo no mar" data-en="The spectacle at sea">O espetáculo no mar</h2>
+    </div>
+  </div>
+  <div class="galeria__grid reveal">
+    <image-slot id="gal-1" shape="rect" placeholder="Foto — largada em massa"></image-slot>
+    <image-slot id="gal-2" shape="rect" placeholder="Foto — atleta close-up"></image-slot>
+    <image-slot id="gal-3" shape="rect" placeholder="Foto — kite no ar"></image-slot>
+    <image-slot id="gal-4" shape="rect" placeholder="Foto — drone do mar verde"></image-slot>
+    <image-slot id="gal-5" shape="rect" placeholder="Foto — pódio / celebração"></image-slot>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__aside">
+      <span class="eyebrow reveal" data-pt="Dúvidas" data-en="FAQ">Dúvidas</span>
+      <h2 class="display reveal" data-pt="Tudo que você precisa saber" data-en="Everything you need to know">Tudo que você precisa saber</h2>
+      <p class="lede reveal d1" data-pt="Não encontrou sua resposta? Fale com a organização no WhatsApp." data-en="Didn't find your answer? Talk to the team on WhatsApp.">Não encontrou sua resposta? Fale com a organização no WhatsApp.</p>
+      <a href="https://wa.me/5585000000000" class="btn btn-wa reveal d2" data-pt="Falar no WhatsApp" data-en="Chat on WhatsApp">Falar no WhatsApp</a>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item reveal" open>
+        <summary><span data-pt="Quando e onde acontece o MolokaBRA 2026?" data-en="When and where is MolokaBRA 2026?">Quando e onde acontece o MolokaBRA 2026?</span><i></i></summary>
+        <div class="faq__a"><p data-pt="As competições acontecem de 18 a 27 de setembro de 2026, no litoral do Ceará, com largada em Fortaleza e chegada na Praia do Cumbuco, em Caucaia. A janela de atividades vai de 15 a 30 de setembro." data-en="The races run September 18–27, 2026, on the coast of Ceará, starting in Fortaleza and finishing at Cumbuco Beach, in Caucaia. The activity window runs September 15–30.">As competições acontecem de 18 a 27 de setembro de 2026, no litoral do Ceará, com largada em Fortaleza e chegada na Praia do Cumbuco, em Caucaia. A janela de atividades vai de 15 a 30 de setembro.</p></div>
+      </details>
+      <details class="faq__item reveal d1">
+        <summary><span data-pt="Preciso ser atleta profissional para participar?" data-en="Do I need to be a pro athlete to join?">Preciso ser atleta profissional para participar?</span><i></i></summary>
+        <div class="faq__a"><p data-pt="Não. Há percursos para todos os níveis, a partir de 12 km para estreantes. As provas mais longas, de até 52 km, são voltadas à alta performance. Não é uma prova para iniciantes em mar aberto — recomenda-se preparo físico e técnico." data-en="No. There are courses for every level, starting at 12 km for beginners. The longer races, up to 52 km, are for high performance. It is not a race for open-water beginners — physical and technical preparation is recommended.">Não. Há percursos para todos os níveis, a partir de 12 km para estreantes. As provas mais longas, de até 52 km, são voltadas à alta performance. Não é uma prova para iniciantes em mar aberto — recomenda-se preparo físico e técnico.</p></div>
+      </details>
+      <details class="faq__item reveal d2">
+        <summary><span data-pt="Quais modalidades posso competir?" data-en="Which disciplines can I compete in?">Quais modalidades posso competir?</span><i></i></summary>
+        <div class="faq__a"><p data-pt="No remo: Stand Up Paddle, VA'A (Canoa Havaiana), Surfski, Paddleboard e SUP Foil. No velejo: Kitesurf, Kite Foil, Wing Foil e Windsurf — nas categorias masculina, feminina e mista." data-en="Paddle: Stand Up Paddle, VA'A (Outrigger Canoe), Surfski, Paddleboard and SUP Foil. Sailing: Kitesurf, Kite Foil, Wing Foil and Windsurf — in men's, women's and mixed categories.">No remo: Stand Up Paddle, VA'A (Canoa Havaiana), Surfski, Paddleboard e SUP Foil. No velejo: Kitesurf, Kite Foil, Wing Foil e Windsurf — nas categorias masculina, feminina e mista.</p></div>
+      </details>
+      <details class="faq__item reveal d3">
+        <summary><span data-pt="Como funciona a segurança nas travessias?" data-en="How does safety work on the crossings?">Como funciona a segurança nas travessias?</span><i></i></summary>
+        <div class="faq__a"><p data-pt="Todas as provas são oceânicas e contam com um Sistema de Gestão da Segurança: avaliação médica dos atletas, conferência de equipamentos, monitoramento por GPS, equipe própria com barcos, motos aquáticas, ambulâncias e carros de apoio." data-en="All races are oceanic and covered by a Safety Management System: athlete medical screening, equipment checks, GPS tracking, and a dedicated team with boats, jet-skis, ambulances and support cars.">Todas as provas são oceânicas e contam com um Sistema de Gestão da Segurança: avaliação médica dos atletas, conferência de equipamentos, monitoramento por GPS, equipe própria com barcos, motos aquáticas, ambulâncias e carros de apoio.</p></div>
+      </details>
+      <details class="faq__item reveal d4">
+        <summary><span data-pt="Sou de fora. Vale a pena vir conhecer o Ceará?" data-en="I'm from abroad. Is it worth visiting Ceará?">Sou de fora. Vale a pena vir conhecer o Ceará?</span><i></i></summary>
+        <div class="faq__a"><p data-pt="Com certeza. Além do esporte, o Ceará tem quase 600 km de litoral, clima tropical o ano todo e é um dos destinos mais procurados do Brasil. O evento une esporte, turismo, cultura e empreendedorismo numa só experiência." data-en="Absolutely. Beyond the sport, Ceará has nearly 600 km of coastline, a tropical climate year-round and is one of Brazil's most sought-after destinations. The event blends sport, tourism, culture and entrepreneurship in one experience.">Com certeza. Além do esporte, o Ceará tem quase 600 km de litoral, clima tropical o ano todo e é um dos destinos mais procurados do Brasil. O evento une esporte, turismo, cultura e empreendedorismo numa só experiência.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta" id="inscricao">
+  <div class="cta__bg"><image-slot id="cta-img" shape="rect" placeholder="Foto full-bleed — pôr do sol no mar com atletas em silhueta"></image-slot></div>
+  <div class="wrap cta__inner reveal">
+    <span class="eyebrow center" style="color:var(--turq-soft)" data-pt="Edição 2026 · Inscrições abertas" data-en="2026 Edition · Registration open">Edição 2026 · Inscrições abertas</span>
+    <h2 class="display" data-pt="O vento já está soprando" data-en="The wind is already blowing">O vento já está soprando</h2>
+    <p data-pt="Garanta sua vaga na 8ª edição do maior downwind do Brasil. Comece a se preparar — física e mentalmente — para a travessia da sua vida." data-en="Secure your spot in the 8th edition of Brazil's biggest downwind. Start preparing — body and mind — for the crossing of your life.">Garanta sua vaga na 8ª edição do maior downwind do Brasil. Comece a se preparar — física e mentalmente — para a travessia da sua vida.</p>
+    <div class="cta__btns">
+      <a href="https://wa.me/5585000000000" class="btn btn-primary" data-pt="Quero me inscrever" data-en="I want to register">Quero me inscrever</a>
+      <a href="mailto:eventos@asupce.org.br" class="btn btn-ghost" data-pt="Falar com a organização" data-en="Contact the organizers">Falar com a organização</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a href="#top" class="nav__logo" style="color:var(--foam)" aria-label="MolokaBRA Downwind">
+        <span class="nav__mark"></span>
+      </a>
+      <p data-pt="O maior downwind do Brasil. Uma realização da Associação de Stand Up Paddle do Ceará (ASUPCE)." data-en="Brazil's biggest downwind. Organized by the Ceará Stand Up Paddle Association (ASUPCE).">O maior downwind do Brasil. Uma realização da Associação de Stand Up Paddle do Ceará (ASUPCE).</p>
+      <div class="foot__social">
+        <a href="https://instagram.com/molokabra" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2.2V5.3c-.4-.05-1.6-.18-3-.18-3 0-5 1.8-5 5.2v2.4H5.5v3.4h2.7V24h3.4v-7.86h2.7l.4-3.4h-3.1V10.7c0-1 .27-1.7 1.7-1.7Z" fill="currentColor"/></svg></a>
+        <a href="https://molokabra.com.br" aria-label="Site"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </div>
+    <div class="foot__col">
+      <h4 data-pt="Evento" data-en="Event">Evento</h4>
+      <a href="#evento" data-pt="O Evento" data-en="The Event">O Evento</a>
+      <a href="#ceara" data-pt="O Ceará" data-en="Ceará">O Ceará</a>
+      <a href="#modalidades" data-pt="Modalidades" data-en="Disciplines">Modalidades</a>
+      <a href="#percurso" data-pt="Percurso" data-en="The Course">Percurso</a>
+    </div>
+    <div class="foot__col">
+      <h4 data-pt="Participar" data-en="Take part">Participar</h4>
+      <a href="#inscricao" data-pt="Inscrições" data-en="Registration">Inscrições</a>
+      <a href="#faq" data-pt="Perguntas frequentes" data-en="FAQ">Perguntas frequentes</a>
+      <a href="https://wa.me/5585000000000" data-pt="WhatsApp" data-en="WhatsApp">WhatsApp</a>
+    </div>
+    <div class="foot__col">
+      <h4 data-pt="Contato" data-en="Contact">Contato</h4>
+      <a href="mailto:eventos@asupce.org.br">eventos@asupce.org.br</a>
+      <a href="https://instagram.com/molokabra">@molokabra</a>
+      <a href="https://molokabra.com.br">molokabra.com.br</a>
+      <span class="foot__loc" data-pt="Fortaleza · Caucaia — Ceará, Brasil" data-en="Fortaleza · Caucaia — Ceará, Brazil">Fortaleza · Caucaia — Ceará, Brasil</span>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span data-pt="© 2026 MolokaBRA Downwind. Todos os direitos reservados." data-en="© 2026 MolokaBRA Downwind. All rights reserved.">© 2026 MolokaBRA Downwind. Todos os direitos reservados.</span>
+    <span data-pt="Realização ASUPCE · FEVA'ACE" data-en="By ASUPCE · FEVA'ACE">Realização ASUPCE · FEVA'ACE</span>
+  </div>
+</footer>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobnav" id="mobnav">
+  <button class="mobnav__close" id="mobclose" aria-label="Fechar">&times;</button>
+  <a href="#evento" data-pt="O Evento" data-en="The Event">O Evento</a>
+  <a href="#ceara" data-pt="O Ceará" data-en="Ceará">O Ceará</a>
+  <a href="#modalidades" data-pt="Modalidades" data-en="Disciplines">Modalidades</a>
+  <a href="#percurso" data-pt="Percurso" data-en="The Course">Percurso</a>
+  <a href="#prova" data-pt="Provas Sociais" data-en="Highlights">Provas Sociais</a>
+  <a href="#faq" data-pt="FAQ" data-en="FAQ">FAQ</a>
+  <a href="#inscricao" class="btn btn-primary" data-pt="Inscreva-se" data-en="Register">Inscreva-se</a>
+</div>
+
+<script>
+(function(){
+  /* ---- Language toggle ---- */
+  var current = localStorage.getItem('mlk_lang') || 'pt';
+  function applyLang(lang){
+    current = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt' : 'en');
+    document.querySelectorAll('[data-pt]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if(v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll('#lang button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-set') === lang);
+    });
+    try{ localStorage.setItem('mlk_lang', lang); }catch(e){}
+  }
+  document.querySelectorAll('#lang button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-set')); });
+  });
+  applyLang(current);
+
+  /* ---- Nav scroll state ---- */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- Mobile menu ---- */
+  var mob = document.getElementById('mobnav');
+  document.getElementById('burger').addEventListener('click', function(){ mob.classList.add('open'); });
+  document.getElementById('mobclose').addEventListener('click', function(){ mob.classList.remove('open'); });
+  mob.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mob.classList.remove('open'); }); });
+
+  /* ---- Reveal on scroll ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
